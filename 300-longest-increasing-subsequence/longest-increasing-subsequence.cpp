@@ -1,37 +1,25 @@
 class Solution {
 public:
-    int solve(vector<int>& nums , int idx , int prev ,vector<vector<int>>&dp ){
-        if(idx == nums.size())return 0;
-        if(dp[idx][prev+1] != -1)return dp[idx][prev];
-        int len = solve(nums , idx+1 , prev , dp);
-        if(prev == -1  || (nums[prev] < nums[idx])){
-            len  = max(len , 1 + solve(nums , idx+1 , idx , dp));
+    int n ;
+    int solve(vector<int>&arr , int curr , int prev , vector<vector<int>>&dp){
+        if(curr == n){
+            return  0;
         }
-        return dp[idx][prev+1]  = len;
+        if(dp[curr][prev+1] != -1){
+            return dp[curr][prev+1];
+        }
+        int pick = 0;
+        if(prev == -1 || arr[curr] > arr[prev]){
+            pick = 1 + solve(arr , curr+1 , curr , dp);
+        }
+        int notPick = solve(arr , curr+1 , prev , dp);
 
+        return dp[curr][prev+1] = max(pick , notPick);
     }
     int lengthOfLIS(vector<int>& nums) {
-        int n = nums.size();
-        // vector<vector<int>>dp(nums.size()+1, vector<int>(nums.size()+1 ,0));
-        // for(int i = n-1 ; i >= 0 ; i--){
-        //     for(int prev = i-1 ; prev>=-1 ; prev--){
-        //         int len = dp[i+1][prev+1];
-        //         if(prev == -1  || (nums[prev] < nums[i])){
-        //             len  = max(len , 1 + dp[i+1][i+1]);
-        //         }
-        //         dp[i][prev+1]  = len;
-        //     }
-        // }
-        vector<int>dp(n , 1);
-        int maxi = -1;
-        for(int i = 0 ; i < n ; i++){
-            for(int prev = 0 ; prev < i ; prev++){
-                if(nums[prev] < nums[i]){
-                    dp[i] = max(dp[i] , 1 + dp[prev]);
-                }
-            }
-            maxi = max(maxi , dp[i]);
-        }
-        return maxi;
+        n = nums.size();
+        vector<vector<int>>dp(n , vector<int>(n+1 , -1));
+        return solve(nums , 0 , -1 , dp);
+
     }
 };
