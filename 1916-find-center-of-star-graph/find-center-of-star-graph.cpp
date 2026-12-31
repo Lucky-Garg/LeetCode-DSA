@@ -1,23 +1,21 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        unordered_map<int,vector<int>>mpp;
-        for(auto it : edges){
-            int u = it[0];
-            int v = it[1];
-            mpp[u].push_back(v);
-            mpp[v].push_back(u);
+        int n = edges.size();
+        vector<int>indeg(n+2);
+
+        for(auto vec : edges){
+            int u = vec[0];
+            int v = vec[1];
+
+            indeg[v]++;
+            indeg[u]++;
         }
-        int  n  = mpp.size();
-        vector<int>degree(n+1);
-        for(auto it : edges){
-            int u = it[0];
-            int v = it[1];
-            degree[u]++;
-            degree[v]++;
-        }
-        for(int i = 1 ; i<=n ; i++){
-            if(degree[i] == n-1)return i;
+
+        for(int i = 1 ; i < indeg.size() ; i++){
+            if(indeg[i] == n){
+                return i;
+            }
         }
         return -1;
     }
